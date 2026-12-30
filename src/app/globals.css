@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Desktop-first breakpoints, in cascade order. */
+@custom-variant tab (@media (max-width: 991px));
+@custom-variant land (@media (max-width: 767px));
+@custom-variant mob (@media (max-width: 479px));
+@custom-variant desk (@media (min-width: 992px));
+
+@theme inline {
+  --color-ink: #141414;
+  --color-card: #1a1a1a;
+  --color-rich: #191919;
+  --color-dim: #333333;
+  --color-blue: #4555fd;
+  --color-blue-soft: #9aa3fe;
+  --color-snow: #fef9ff;
+  --color-mist: #cfcbd0;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-outfit: var(--font-outfit-face), system-ui, sans-serif;
+}
+
+:root {
+  --section: 140px;
+  --head-gap: 60px;
+  --head-gap-lg: 80px;
+  --stack: 40px;
+}
+@media (max-width: 991px) {
+  :root { --section: 100px; --head-gap: 50px; --head-gap-lg: 60px; --stack: 34px; }
+}
+@media (max-width: 767px) {
+  :root { --section: 80px; --head-gap: 40px; --head-gap-lg: 50px; --stack: 30px; }
+}
+@media (max-width: 479px) {
+  :root { --section: 60px; --head-gap: 30px; --head-gap-lg: 40px; --stack: 24px; }
+}
+
+/* Type scale */
+@utility text-h1 {
+  font-size: 92px; line-height: 1.09; letter-spacing: -5.5px; font-weight: 500;
+  @media (max-width: 991px) { font-size: 62px; letter-spacing: -2.5px; }
+  @media (max-width: 767px) { font-size: 52px; letter-spacing: -1.8px; }
+  @media (max-width: 479px) { font-size: 42px; letter-spacing: -1px; }
+}
+@utility text-h2 {
+  font-size: 60px; line-height: 1; letter-spacing: -0.6px; font-weight: 600;
+  @media (max-width: 991px) { font-size: 52px; letter-spacing: -0.4px; }
+  @media (max-width: 767px) { font-size: 42px; letter-spacing: -0.2px; }
+  @media (max-width: 479px) { font-size: 32px; letter-spacing: -0.1px; }
+}
+@utility text-h3 {
+  font-size: 40px; line-height: 1; letter-spacing: -0.4px; font-weight: 500;
+  @media (max-width: 991px) { font-size: 32px; letter-spacing: -0.2px; }
+  @media (max-width: 767px) { font-size: 28px; letter-spacing: -0.1px; }
+  @media (max-width: 479px) { font-size: 26px; }
+}
+@utility text-h4 {
+  font-size: 32px; line-height: 1.19; font-weight: 600;
+  @media (max-width: 991px) { font-size: 28px; }
+  @media (max-width: 767px) { font-size: 26px; }
+  @media (max-width: 479px) { font-size: 24px; }
+}
+@utility text-h5 {
+  font-size: 24px; line-height: 1.2; font-weight: 600;
+  @media (max-width: 991px) { font-size: 22px; }
+  @media (max-width: 767px) { font-size: 20px; }
+}
+@utility text-md {
+  font-size: 20px; line-height: 1.2;
+  @media (max-width: 767px) { font-size: 18px; }
+}
+@utility text-body {
+  font-size: 18px; line-height: 1.22;
+  @media (max-width: 479px) { font-size: 16px; }
+}
+@utility text-label { font-size: 16px; line-height: 1.22; }
+@utility accent { font-family: var(--font-instrument), Georgia, serif; font-style: italic; }
+
+@utility shell { width: 100%; max-width: 1210px; margin-inline: auto; padding-inline: 15px; }
+
+/* Soft blue light used behind cards */
+@utility orb {
+  position: absolute; z-index: -1; border-radius: 50%; background: #4555fd; opacity: 0.5;
+  filter: blur(91.1px); pointer-events: none;
+}
+
+@layer base {
+  html { background: #141414; }
+  body {
+    background: #141414; color: #fff; font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 18px; line-height: 1.22; overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid #9aa3fe; outline-offset: 3px; }
+  ::selection { background: #4555fd; color: #fff; }
+}
+
+/* Entrance state. Applied only when scripts run and motion is welcome. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
+}
