@@ -24,7 +24,11 @@ export function Footer() {
           </nav>
         </div>
         <div className="mt-10 flex items-end justify-between tab:flex-col tab:items-start tab:gap-[15px] land:mt-[50px]">
-          <address className="text-label not-italic"><span className="mb-[5px] block text-mist">Office</span>{site.address.map((l) => <span key={l} className="block tab:inline tab:after:content-['_']">{l}</span>)}</address>
+          <address className="text-label flex gap-[60px] not-italic tab:gap-10 land:flex-col land:gap-5">
+            <p><span className="mb-[5px] block text-mist">Office</span>{site.address.map((l) => <span key={l} className="block">{l}</span>)}</p>
+            <p><span className="mb-[5px] block text-mist">Phone</span><a href={`tel:${site.phone}`} className="hover:underline">{site.phone}</a></p>
+            <p><span className="mb-[5px] block text-mist">Email</span><a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a></p>
+          </address>
           <p className="text-label text-mist">© Copyright <Link href="/#home" className="font-medium text-white hover:underline">{site.name}</Link></p>
         </div>
       </div>

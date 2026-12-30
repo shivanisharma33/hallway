@@ -20,7 +20,7 @@ The site is a single page. Menu links scroll to its sections.
 ## Before launch
 
 1. Copy `.env.example` to `.env.local` and set both values. Forms return an error until `FORM_WEBHOOK_URL` is set.
-2. Replace the placeholder testimonials, results, client marks, address and social links.
+2. Replace the placeholder testimonials, results and social links.
 
 ## Credits
 

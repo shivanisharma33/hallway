@@ -5,7 +5,9 @@ export const site = {
   tagline: "Marketing that drives real growth",
   description: "SEO, paid ads, social media and web campaigns for growing brands.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  address: ["455 West Orchard Street", "Kings Mountain, NC 28086"],
+  phone: "+1-408-618-5621",
+  email: "info@hallwaydigital.com",
+  address: ["30 N Gould St Ste R,", "Sheridan, WY 82801, USA"],
 };
 
 /** Menu links. Each one scrolls to the homepage section with that id. */
