@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { footerMenus, site, socials } from "@/lib/content";
+import { Wordmark } from "@/components/ui/icons";
 import { Newsletter } from "./newsletter";
 
 const link = "text-body inline-block text-mist transition-all duration-[400ms] hover:translate-x-[5px] hover:text-white";
@@ -13,7 +14,7 @@ export function Footer() {
       <div className="shell">
         <div className="flex items-center justify-between tab:gap-[60px] land:flex-col land:items-stretch mob:gap-10">
           <div className="w-full max-w-[424px] land:max-w-none">
-            <Link href="/#home" aria-label={`${site.name} home`} className="mb-[26px] inline-block font-serif text-[150px] leading-[.807] tracking-[-5.5px] text-white/80 tab:mb-5 tab:text-[100px] tab:tracking-[-2.5px] land:text-[50px] land:tracking-[-1.8px] mob:text-[42px] mob:tracking-[-1px]">{site.wordmark[0]}<span className="mt-[.12em] block text-[.5em] leading-none tracking-[-.02em] italic">{site.wordmark[1]}.</span></Link>
+            <Link href="/#home" aria-label={`${site.name} home`} className="mb-[26px] inline-block text-[108px] tab:mb-5 tab:text-[72px] land:text-[50px] mob:text-[44px]"><Wordmark stacked /></Link>
             <p className="text-body text-snow">We speak clear digital marketing, not buzzwords</p>
             <Newsletter />
           </div>

@@ -1,7 +1,5 @@
 export const site = {
   name: "Hallway Digital",
-  /** The two halves of the name, styled differently in the logo. */
-  wordmark: ["Hallway", "Digital"],
   tagline: "Marketing that drives real growth",
   description: "SEO, paid ads, social media and web campaigns for growing brands.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

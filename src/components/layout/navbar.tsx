@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { SecondaryButton } from "@/components/ui/buttons";
-import { LogoMark } from "@/components/ui/icons";
+import { Wordmark } from "@/components/ui/icons";
 import { mainNav, site } from "@/lib/content";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -31,9 +31,8 @@ export function Navbar() {
       <nav aria-label="Main" className="relative mx-auto flex h-[67px] max-w-[1180px] items-center justify-between rounded-[33px] bg-[#fef9ff1a] pr-[6.5px] pl-[15.5px] tab:max-w-none tab:rounded-none tab:px-[15px] land:h-[58px]">
         <div className="absolute inset-0 -z-10 rounded-[33px] backdrop-blur-[10px] tab:rounded-none tab:bg-black/10" />
 
-        <Link href="/#home" aria-label={`${site.name} home`} className="flex items-center gap-2.5 text-[23px] leading-none font-semibold tracking-[-0.6px] whitespace-nowrap land:text-[21px]">
-          <LogoMark className="size-[28px]" />
-          <span>{site.wordmark[0]} <span className="font-normal text-mist">{site.wordmark[1]}</span></span>
+        <Link href="/#home" aria-label={`${site.name} home`} className="flex items-center text-[25px] land:text-[23px]">
+          <Wordmark />
         </Link>
 
         <div className="absolute left-[355px] flex items-center gap-6 tab:hidden max-[1200px]:left-[30%]">

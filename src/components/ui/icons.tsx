@@ -6,16 +6,23 @@ export const SweptArrow = ({ className }: P) => (
   </svg>
 );
 
-/** Hallway Digital mark: an H whose lower gap is an arched, lit doorway. */
+/** Short mark: the wordmark's two bars joined into an H. Also used for the tab icon. */
 export const LogoMark = ({ className }: P) => (
   <svg viewBox="0 0 28 28" className={className} aria-hidden>
-    <defs>
-      <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff" /><stop offset="1" stopColor="#b9bfff" /></linearGradient>
-      <linearGradient id="mark-door" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#8f99ff" /><stop offset="1" stopColor="#3442f5" /></linearGradient>
-    </defs>
-    <path d="M3 2h6.5v5.5a4.5 4.5 0 0 0 9 0V2H25v24h-6.5v-5.5a4.5 4.5 0 0 0-9 0V26H3z" fill="url(#mark)" />
-    <path d="M11 26v-5.5a3 3 0 0 1 6 0V26z" fill="url(#mark-door)" />
+    <defs><linearGradient id="mark" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#8b95ff" /><stop offset="1" stopColor="#3a49fb" /></linearGradient></defs>
+    <path d="M5 2.5h5V12h8v4.5h-8v9H5z" fill="#fff" />
+    <path d="M18 2.5h5v23h-5z" fill="url(#mark)" />
   </svg>
+);
+
+const bar = "block h-[.94em] w-[.105em] rounded-[.015em]";
+
+/** Hallway Digital logo. The two l's are drawn as bars that form an open doorway. Scales with font size. */
+export const Wordmark = ({ className = "", stacked = false }: P & { stacked?: boolean }) => (
+  <span aria-hidden className={`inline-block font-outfit leading-none font-medium tracking-[-.02em] whitespace-nowrap text-white ${className}`}>
+    Ha<span className="mx-[.07em] inline-flex gap-[.1em]"><span className={`${bar} bg-white`} /><span className={`${bar} bg-[linear-gradient(#8b95ff,#3a49fb)]`} /></span>way
+    <span className={`font-light text-mist ${stacked ? "mt-[.08em] block" : "ml-[.28em]"}`}>Digital</span>
+  </span>
 );
 
 export const QuoteMark = ({ className }: P) => (
